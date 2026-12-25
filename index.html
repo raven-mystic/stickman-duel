@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Stickman Duel — Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header><div class="logo">⚔</div><div><h1>STICKMAN <span>DUEL</span></h1><p>Two players. Two devices. One winner.</p></div><div class="live"><i></i> ONLINE ARENA</div></header>
+    <section id="lobby" class="panel">
+      <div class="intro"><div class="eyebrow">CHALLENGE A FRIEND</div><h2>Ready to throw down?</h2><p>Create a private room and send the code to your opponent on another device.</p></div>
+      <div class="lobby-actions">
+        <button id="create" class="primary">CREATE ROOM <span>↗</span></button>
+        <div class="or">OR JOIN A ROOM</div>
+        <div class="join-row"><input id="roomCode" maxlength="5" placeholder="ENTER CODE" autocomplete="off"><button id="join" class="secondary">JOIN FIGHT</button></div>
+      </div>
+      <p id="error" class="error"></p>
+      <div class="how"><b>HOW TO PLAY</b><span>← → Move</span><span>↑ Jump</span><span>Space Attack</span><span>Mobile: use on-screen controls</span></div>
+    </section>
+
+    <section id="game" class="panel hidden">
+      <div class="game-top"><div><small>ROOM CODE</small><strong id="codeLabel">-----</strong><button id="copy" class="copy">COPY</button></div><div id="status" class="status">WAITING FOR PLAYER 2…</div><div class="you">YOU ARE <b id="slotLabel">PLAYER 1</b></div></div>
+      <div class="health"><div class="health-side"><label>PLAYER 1</label><div class="bar"><i id="hp1"></i></div></div><div class="vs">VS</div><div class="health-side right"><label>PLAYER 2</label><div class="bar"><i id="hp2"></i></div></div></div>
+      <div class="arena-wrap"><canvas id="arena" width="800" height="450"></canvas><div id="overlay" class="overlay"><div class="spinner"></div><h2>Waiting for your opponent</h2><p>Share the room code to start the fight.</p></div></div>
+      <div class="controls"><div><b>MOVE</b><span>← / →</span><span>or A / D</span></div><div><b>JUMP</b><span>↑ / W</span></div><div><b>ATTACK</b><span>SPACE</span></div><button id="rematch" class="secondary hidden">REMATCH ↻</button></div>
+      <div class="mobile-controls"><div><button data-key="left">◀</button><button data-key="right">▶</button></div><div><button data-key="jump">JUMP</button><button data-key="attack" class="attack">HIT!</button></div></div>
+    </section>
+    <footer>Made for friendly rivalries <span>•</span> Open on two different devices to play online</footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script><script src="game.js"></script>
+</body>
+</html>
